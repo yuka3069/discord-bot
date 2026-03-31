@@ -1,0 +1,22 @@
+
+
+discord:
+  # 从 https://discord.com/developers/applications 创建应用并获取
+  bot_token: ${DISCORD_BOT_TOKEN}
+
+# 检查间隔（秒）
+check_interval: 120  # 每2分钟检查一次
+
+# 首次启动时是否跳过现有条目（避免推送历史内容）
+skip_existing_on_start: true
+
+# RSS源列表
+feeds:
+  - url: "http://rsshub:1200/bilibili/user/video/450446764?key=${RSSHUB_ACCESS_KEY}"
+    channel_id: "${DISCORD_CHANNEL_ID}"
+    up_name: "yuuka"
+  
+  # 可以添加更多RSS源
+  - url: "http://rsshub:1200/bilibili/user/video/34842921?key=${RSSHUB_ACCESS_KEY}"
+    channel_id: "${DISCORD_CHANNEL_ID}"
+    up_name: "一摩尔鸡翅"

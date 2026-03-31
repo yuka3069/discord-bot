@@ -1,0 +1,6 @@
+Dockerfile
+.env
+config/local.js
+cookies.json
+*.log
+node_modules/

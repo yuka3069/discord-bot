@@ -1,0 +1,25 @@
+services:
+  discord-bot:
+    build: ./discord-bot
+    restart: always
+    volumes:
+      - ./discord-bot/config.yml:/app/config.yml:ro
+      - discord-bot-data:/app/data
+    environment:
+      - TZ=Asia/Shanghai
+      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN}
+      - DISCORD_CHANNEL_ID=${DISCORD_CHANNEL_ID}
+
+  nginx-proxy-manager:
+    image: 'jc21/nginx-proxy-manager:latest'
+    restart: always
+    ports:
+      - '80:80'    # HTTP 流量
+      - '81:81'    # 管理后台端口
+      - '443:443'  # HTTPS 流量
+    volumes:
+      - ./npm/data:/data
+      - ./npm/letsencrypt:/etc/letsencrypt
+
+volumes:
+  discord-bot-data:
